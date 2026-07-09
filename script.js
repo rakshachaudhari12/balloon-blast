@@ -2,6 +2,27 @@
 // Balloon Blast Kids V2.0
 // Part 1
 // ========================================
+// ===========================
+// Sound Effects
+// ===========================
+
+let level = 1;
+let speedMultiplier = 1;
+
+const levelText = document.getElementById("level");
+
+
+const popSound = new Audio("sounds/pop.mp3");
+
+popSound.volume = 1.0;
+
+
+function playPopSound() {
+    const sound = new Audio("sounds/pop.mp3");
+    sound.volume = 1.0;
+    sound.play();
+}
+
 
 // ---------- Home ----------
 const home = document.getElementById("home");
@@ -12,6 +33,8 @@ const playBtn = document.getElementById("playBtn");
 const howBtn = document.getElementById("howBtn");
 const restartBtn = document.getElementById("restartBtn");
 const homeBtn = document.getElementById("homeBtn");
+
+
 
 // ---------- Game ----------
 const gameArea = document.getElementById("gameArea");
@@ -129,6 +152,11 @@ changeTarget();
 scoreText.innerHTML="⭐ 0";
 
 timerText.innerHTML="⏱ 00:00";
+
+level = 1;
+speedMultiplier = 1;
+
+levelText.innerHTML = "🏆 Level 1";
 
 balloonInterval=
 setInterval(createBalloon,1000);
@@ -312,12 +340,38 @@ function createBalloon(){
             scoreText.innerHTML=
             "⭐ "+score;
 
+updateLevel();
+
+balloonSpeed = 3 * speedMultiplier;
+
+
             showFloatingText(
                 "+10",
                 balloon.style.left,
                 bottom,
                 "#00c853"
             );
+
+
+const rect = balloon.getBoundingClientRect();
+
+createParticles(
+
+rect.left + rect.width/2,
+
+rect.top + rect.height/2,
+
+randomColor
+
+);
+
+screenShake();
+
+
+popSound.currentTime = 0;
+popSound.play();
+
+
 
         }
 
@@ -377,6 +431,8 @@ function showFloatingText(text,left,bottom,color){
     plus.style.bottom=bottom+"px";
 
     plus.style.color=color;
+
+    plus.style.fontWeight="bold";
 
     gameArea.appendChild(plus);
 
@@ -491,3 +547,85 @@ document.addEventListener("dragstart",function(e){
 // 🎵 Background Music
 
 console.log("🎈 Balloon Blast Kids V2.0 Loaded Successfully");
+
+
+function createParticles(x,y,color){
+
+    for(let i=0;i<15;i++){
+
+        const particle=document.createElement("div");
+
+        particle.className="particle";
+
+        particle.style.left=x+"px";
+
+        particle.style.top=y+"px";
+
+        particle.style.background=color;
+
+        particle.style.setProperty(
+        "--x",
+        (Math.random()*160-80)+"px"
+        );
+
+        particle.style.setProperty(
+        "--y",
+        (Math.random()*160-80)+"px"
+        );
+
+        gameArea.appendChild(particle);
+
+        setTimeout(function(){
+
+            particle.remove();
+
+        },800);
+
+    }
+
+}
+
+function screenShake(){
+
+    document.body.classList.add("shake");
+
+    setTimeout(function(){
+
+        document.body.classList.remove("shake");
+
+    },250);
+
+}
+
+function updateLevel(){
+
+    if(score >= 500){
+
+        level = 5;
+        speedMultiplier = 1.20;
+
+    }else if(score >= 300){
+
+        level = 4;
+        speedMultiplier = 1.15;
+
+    }else if(score >= 200){
+
+        level = 3;
+        speedMultiplier = 1.10;
+
+    }else if(score >= 100){
+
+        level = 2;
+        speedMultiplier = 1.05;
+
+    }else{
+
+        level = 1;
+        speedMultiplier = 1;
+
+    }
+
+    levelText.innerHTML = "🏆 Level " + level;
+
+}

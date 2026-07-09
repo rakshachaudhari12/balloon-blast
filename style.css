@@ -268,20 +268,45 @@ opacity:0;
 
 .scorePlus{
 
-    position:absolute;
+position:absolute;
 
-    color:#00c853;
+font-size:28px;
 
-    font-size:30px;
+font-weight:bold;
 
-    font-weight:bold;
+pointer-events:none;
 
-    animation:scoreUp .8s forwards;
+animation:scoreFloat 1s forwards;
 
-    pointer-events:none;
+text-shadow:0 0 10px white;
 
 }
 
+@keyframes scoreFloat{
+
+0%{
+
+opacity:1;
+
+transform:translateY(0) scale(.8);
+
+}
+
+50%{
+
+transform:translateY(-40px) scale(1.2);
+
+}
+
+100%{
+
+opacity:0;
+
+transform:translateY(-80px) scale(1);
+
+}
+
+}
 @keyframes scoreUp{
 
 0%{
@@ -866,5 +891,87 @@ transform:translateX(-6px);
 transform:translateX(0);
 
 }
+
+}
+
+/* ===========================
+   PARTICLE EFFECT
+=========================== */
+
+.particle{
+
+position:absolute;
+
+width:10px;
+
+height:10px;
+
+border-radius:50%;
+
+pointer-events:none;
+
+animation:explode .8s forwards;
+
+}
+
+@keyframes explode{
+
+0%{
+
+opacity:1;
+
+transform:translate(0,0) scale(1);
+
+}
+
+100%{
+
+opacity:0;
+
+transform:
+translate(
+var(--x),
+var(--y)
+)
+scale(.2);
+
+}
+
+}
+
+
+/* ===========================
+   SCREEN SHAKE
+=========================== */
+
+.shake{
+
+animation:shake .25s;
+}
+
+@keyframes shake{
+
+0%{transform:translate(0);}
+20%{transform:translate(-4px,2px);}
+40%{transform:translate(4px,-2px);}
+60%{transform:translate(-3px,2px);}
+80%{transform:translate(3px,-2px);}
+100%{transform:translate(0);}
+
+}
+
+#level{
+
+background:#FFD54F;
+
+padding:8px 16px;
+
+border-radius:12px;
+
+font-weight:bold;
+
+color:#333;
+
+box-shadow:0 4px 10px rgba(0,0,0,.2);
 
 }
