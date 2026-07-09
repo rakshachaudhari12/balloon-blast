@@ -219,6 +219,11 @@ button{
 
     transition:.15s;
 
+    animation:floatUp linear,
+balloonSwing 2.5s ease-in-out infinite;
+
+filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));
+
 }
 
 .balloon:hover{
@@ -750,15 +755,51 @@ z-index:5;
    TOP BAR
 ========================================== */
 
+/* ===========================
+   PREMIUM TOP BAR
+=========================== */
+
 .topBar{
 
-position:relative;
+position:fixed;
 
-z-index:20;
+top:15px;
 
-background:rgba(255,255,255,.85);
+left:50%;
 
-backdrop-filter:blur(8px);
+transform:translateX(-50%);
+
+width:92%;
+
+max-width:700px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:14px 22px;
+
+background:rgba(255,255,255,.25);
+
+backdrop-filter:blur(18px);
+
+-webkit-backdrop-filter:blur(18px);
+
+border:2px solid rgba(255,255,255,.35);
+
+border-radius:18px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+z-index:999;
+
+font-size:24px;
+
+font-weight:bold;
+
+color:#222;
 
 }
 
@@ -768,10 +809,62 @@ backdrop-filter:blur(8px);
 
 #target{
 
-position:relative;
+position:fixed;
 
-z-index:20;
+top:95px;
 
-text-shadow:2px 2px 5px rgba(255,255,255,.8);
+left:50%;
+
+transform:translateX(-50%);
+
+padding:14px 28px;
+
+background:white;
+
+border-radius:15px;
+
+font-size:26px;
+
+font-weight:bold;
+
+box-shadow:0 8px 20px rgba(0,0,0,.18);
+
+z-index:999;
+
+transition:.3s;
+
+}
+
+@keyframes balloonSwing{
+
+0%{
+
+transform:translateX(0);
+
+}
+
+25%{
+
+transform:translateX(-8px);
+
+}
+
+50%{
+
+transform:translateX(6px);
+
+}
+
+75%{
+
+transform:translateX(-6px);
+
+}
+
+100%{
+
+transform:translateX(0);
+
+}
 
 }
