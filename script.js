@@ -676,3 +676,11 @@ function updateLevel(){
     levelText.innerHTML = "🏆 Level " + level;
 
 }
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
