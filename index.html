@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Balloon Blast Kids</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ================= HOME SCREEN ================= -->
+
+<div id="home">
+
+    <div class="homeCard">
+
+        <h1>🎈 Balloon Blast Kids</h1>
+
+        <p class="tagline">
+            Pop the Correct Balloon & Beat Your High Score!
+        </p>
+
+        <div class="bestBox">
+
+            <p>
+                🏆 Best Score :
+                <span id="bestScore">0</span>
+            </p>
+
+            <p>
+                ⏱ Best Time :
+                <span id="bestTime">00:00</span>
+            </p>
+
+        </div>
+
+        <button id="playBtn">
+            ▶ PLAY
+        </button>
+
+        <button id="howBtn">
+            📖 HOW TO PLAY
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= GAME SCREEN ================= -->
+
+<div id="game">
+
+    <div class="topBar">
+
+        <div id="life">
+            ❤️❤️❤️❤️❤️
+        </div>
+
+        <div id="score">
+            ⭐ 0
+        </div>
+
+        <div id="timer">
+            ⏱ 00:00
+        </div>
+
+    </div>
+
+    <div id="target">
+        🎯 POP RED
+    </div>
+
+    <div id="gameArea">
+
+    </div>
+
+</div>
+
+<!-- ================= GAME OVER ================= -->
+
+<div id="gameOver">
+
+    <div class="gameCard">
+
+        <h1>
+            🎮 GAME OVER
+        </h1>
+
+        <h2>
+            ⭐ Score :
+            <span id="finalScore">0</span>
+        </h2>
+
+        <h3>
+            ⏱ Time :
+            <span id="finalTime">00:00</span>
+        </h3>
+
+        <h3>
+            🏆 Best Score :
+            <span id="gameBestScore">0</span>
+        </h3>
+
+        <h3>
+            🥇 Best Time :
+            <span id="gameBestTime">00:00</span>
+        </h3>
+
+        <button id="restartBtn">
+
+            🔄 Play Again
+
+        </button>
+
+        <button id="homeBtn">
+
+            🏠 Home
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
