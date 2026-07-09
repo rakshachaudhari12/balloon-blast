@@ -282,8 +282,14 @@ function createBalloon(){
     const randomColor=
     colors[Math.floor(Math.random()*colors.length)];
 
-    balloon.src=
-    "images/"+randomColor+"-balloon.svg";
+    // 8% chance of Golden Balloon
+let isGolden = Math.random() < 0.08;
+
+  if (isGolden) {
+    balloon.src = "images/gold-balloon.svg";
+} else {
+    balloon.src = "images/" + randomColor + "-balloon.svg";
+}
 
     balloon.className="balloon";
 
@@ -328,6 +334,37 @@ function createBalloon(){
     // ===============================
 
     balloon.onclick=function(){
+
+
+
+
+if (isGolden) {
+
+    score += 25;
+
+    scoreText.innerHTML = "⭐ " + score;
+
+    updateLevel();
+
+    showFloatingText(
+        "+25",
+        balloon.style.left,
+        bottom,
+        "#FFD700"
+    );
+
+    createParticles(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+        "#FFD700"
+    );
+
+    balloon.remove();
+
+    return;
+}
+
+
 
         clearInterval(move);
 
