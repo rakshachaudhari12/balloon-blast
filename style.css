@@ -424,3 +424,354 @@ width:60px;
 }
 
 }
+
+/* ==========================================
+   SKY
+========================================== */
+
+#sky{
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+overflow:hidden;
+
+z-index:-1;
+
+background:linear-gradient(
+to bottom,
+#8fd3ff 0%,
+#bde9ff 45%,
+#eaf9ff 100%
+);
+
+}
+
+/* ==========================================
+   SUN
+========================================== */
+
+.sun{
+
+position:absolute;
+
+top:40px;
+
+right:80px;
+
+width:110px;
+
+height:110px;
+
+background:#FFD54F;
+
+border-radius:50%;
+
+box-shadow:0 0 40px #FFD54F;
+
+animation:sunGlow 3s infinite alternate;
+
+}
+
+@keyframes sunGlow{
+
+0%{
+
+box-shadow:0 0 20px #FFD54F;
+
+}
+
+100%{
+
+box-shadow:0 0 70px #FFD54F;
+
+}
+
+}
+
+/* ==========================================
+   CLOUDS
+========================================== */
+
+.cloud{
+
+position:absolute;
+
+background:white;
+
+border-radius:50px;
+
+opacity:.95;
+
+}
+
+.cloud::before{
+
+content:"";
+
+position:absolute;
+
+background:white;
+
+border-radius:50%;
+
+}
+
+.cloud::after{
+
+content:"";
+
+position:absolute;
+
+background:white;
+
+border-radius:50%;
+
+}
+
+/* Cloud 1 */
+
+.cloud1{
+
+width:140px;
+
+height:45px;
+
+top:70px;
+
+left:-180px;
+
+animation:moveCloud1 40s linear infinite;
+
+}
+
+.cloud1::before{
+
+width:55px;
+
+height:55px;
+
+left:20px;
+
+top:-22px;
+
+}
+
+.cloud1::after{
+
+width:70px;
+
+height:70px;
+
+right:18px;
+
+top:-30px;
+
+}
+
+/* Cloud 2 */
+
+.cloud2{
+
+width:170px;
+
+height:50px;
+
+top:160px;
+
+left:-250px;
+
+animation:moveCloud2 55s linear infinite;
+
+}
+
+.cloud2::before{
+
+width:70px;
+
+height:70px;
+
+left:28px;
+
+top:-28px;
+
+}
+
+.cloud2::after{
+
+width:85px;
+
+height:85px;
+
+right:25px;
+
+top:-35px;
+
+}
+
+/* Cloud 3 */
+
+.cloud3{
+
+width:120px;
+
+height:40px;
+
+top:250px;
+
+left:-220px;
+
+animation:moveCloud3 30s linear infinite;
+
+}
+
+.cloud3::before{
+
+width:50px;
+
+height:50px;
+
+left:18px;
+
+top:-18px;
+
+}
+
+.cloud3::after{
+
+width:60px;
+
+height:60px;
+
+right:15px;
+
+top:-24px;
+
+}
+
+/* ==========================================
+   CLOUD ANIMATION
+========================================== */
+
+@keyframes moveCloud1{
+
+from{
+
+transform:translateX(0);
+
+}
+
+to{
+
+transform:translateX(1700px);
+
+}
+
+}
+
+@keyframes moveCloud2{
+
+from{
+
+transform:translateX(0);
+
+}
+
+to{
+
+transform:translateX(1800px);
+
+}
+
+}
+
+@keyframes moveCloud3{
+
+from{
+
+transform:translateX(0);
+
+}
+
+to{
+
+transform:translateX(1600px);
+
+}
+
+}
+
+/* ==========================================
+   GRASS
+========================================== */
+
+.grass{
+
+position:absolute;
+
+bottom:0;
+
+left:0;
+
+width:100%;
+
+height:110px;
+
+background:linear-gradient(
+to top,
+#43A047,
+#66BB6A
+);
+
+border-top:5px solid #2E7D32;
+
+}
+
+/* ==========================================
+   GAME AREA
+========================================== */
+
+#gameArea{
+
+position:relative;
+
+z-index:5;
+
+}
+
+/* ==========================================
+   TOP BAR
+========================================== */
+
+.topBar{
+
+position:relative;
+
+z-index:20;
+
+background:rgba(255,255,255,.85);
+
+backdrop-filter:blur(8px);
+
+}
+
+/* ==========================================
+   TARGET
+========================================== */
+
+#target{
+
+position:relative;
+
+z-index:20;
+
+text-shadow:2px 2px 5px rgba(255,255,255,.8);
+
+}
