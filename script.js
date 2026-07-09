@@ -6,10 +6,17 @@
 // Sound Effects
 // ===========================
 
+
+
+
+
 let level = 1;
 let speedMultiplier = 1;
 
 const levelText = document.getElementById("level");
+
+let bgMusic = document.getElementById("bgMusic");
+
 
 
 const popSound = new Audio("sounds/pop.mp3");
@@ -166,6 +173,9 @@ setInterval(updateTimer,1000);
 
 targetInterval=
 setInterval(changeTarget,8000);
+
+bgMusic.volume = 0.3; // volume 30%
+    bgMusic.play();
 
 }
 
